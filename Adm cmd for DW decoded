@@ -1,0 +1,126 @@
+-- WARNING: Script not verified (from ScriptBlox)
+
+local data = {
+    players = game:GetService("Players"),
+    localplayer = nil,
+    keylink = "https://link-center.net/1104136/N14nFesfArTT",
+    correctkey = "SPEEDHACK2025"
+}
+
+data.localplayer = data.players.LocalPlayer
+
+-- UI creation
+local gui = Instance.new("ScreenGui")
+gui.Name = "KeySystemGUI"
+gui.ResetOnSpawn = false
+gui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+gui.Parent = data.localplayer:WaitForChild("PlayerGui")
+
+local frame = Instance.new("Frame")
+frame.Size = UDim2.new(0, 350, 0, 250)
+frame.Position = UDim2.new(0.5, -175, 0.5, -125)
+frame.BackgroundColor3 = Color3.fromRGB(25,25,35)
+frame.BorderSizePixel = 0
+frame.Active = true
+frame.Draggable = true
+frame.Parent = gui
+
+-- Title bar
+local title = Instance.new("TextLabel")
+title.Text = "🔐 Key System"
+title.Font = Enum.Font.GothamBold
+title.TextSize = 16
+title.TextColor3 = Color3.fromRGB(255,255,255)
+title.Parent = frame
+
+-- Close button
+local close = Instance.new("TextButton")
+close.Text = "×"
+close.BackgroundColor3 = Color3.fromRGB(200,50,50)
+close.Parent = frame
+
+-- Instruction text
+local info = Instance.new("TextLabel")
+info.Text = "Please get a key to continue"
+info.TextColor3 = Color3.fromRGB(200,200,200)
+info.Parent = frame
+
+-- Copy link button
+local copyBtn = Instance.new("TextButton")
+copyBtn.Text = "📋 Copy Key Link"
+copyBtn.BackgroundColor3 = Color3.fromRGB(60,120,240)
+copyBtn.Parent = frame
+
+-- Input box
+local input = Instance.new("TextBox")
+input.PlaceholderText = "Enter your key here..."
+input.BackgroundColor3 = Color3.fromRGB(40,40,55)
+input.Text = ""
+input.Parent = frame
+
+-- Submit button
+local submit = Instance.new("TextButton")
+submit.Text = "✓ Submit Key"
+submit.BackgroundColor3 = Color3.fromRGB(50,200,100)
+submit.Parent = frame
+
+-- clipboard helper
+local function copy(text)
+    if setclipboard then
+        setclipboard(text)
+        return true
+    elseif toclipboard then
+        toclipboard(text)
+        return true
+    end
+    return false
+end
+
+-- status message helper
+local function status(text, color)
+    info.Text = text
+    info.TextColor3 = color
+    wait(3)
+    info.Text = "Please get a key to continue"
+    info.TextColor3 = Color3.fromRGB(200,200,200)
+end
+
+-- Copy link logic
+copyBtn.MouseButton1Click:Connect(function()
+    if copy(data.keylink) then
+        copyBtn.Text = "✓ Link Copied!"
+        status("Link copied! Paste in browser to get key", Color3.fromRGB(100,255,150))
+        wait(2)
+        copyBtn.Text = "📋 Copy Key Link"
+    else
+        status("Clipboard not supported!", Color3.fromRGB(255,150,100))
+    end
+end)
+
+-- Submit key logic
+submit.MouseButton1Click:Connect(function()
+    local key = input.Text
+
+    if key == "" then
+        status("Please enter a key!", Color3.fromRGB(255,100,100))
+        return
+    end
+
+    if key == data.correctkey then
+        submit.Text = "✓ Key Accepted!"
+        status("Key verified! Loading main script...", Color3.fromRGB(100,255,150))
+        wait(1)
+        gui:Destroy()
+        print("Key verified! Loading main script...")
+    else
+        status("Invalid key! Try again", Color3.fromRGB(255,100,100))
+        input.Text = ""
+    end
+end)
+
+-- Close UI
+close.MouseButton1Click:Connect(function()
+    gui:Destroy()
+end)
+
+print("Key System loaded!")
